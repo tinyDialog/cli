@@ -25,12 +25,21 @@ export type Survey = {
   createdAt: string;
 };
 
+export type SurveyResponseAnswer = {
+  fieldId: string;
+  /** Empty for a survey with one unlabeled input. */
+  label: string;
+  value: string | boolean | number;
+};
+
 export type SurveyResponse = {
   id: number;
   timestamp: string;
   response: {
-    type: 'single';
+    type: 'single' | 'multi';
+    /** One line per answer. */
     value: string | boolean | number;
+    answers: SurveyResponseAnswer[];
   };
   project: {
     id: string;
