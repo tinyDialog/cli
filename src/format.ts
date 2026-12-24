@@ -72,7 +72,9 @@ export function formatResponses(responses: SurveyResponse[], format: OutputForma
         ...Object.entries(response.extraData ?? {}).map(([key, value]) => `- ${inline(key)}: ${inline(value)}`),
       ].filter((line): line is string => line != null);
 
-      return [`## ${inline(response.project.name)}/${inline(response.survey.name)}`, '', quote(response.response.value), '', ...metadata].join('\n');
+      const answers = response.response.answers.map((answer) => (answer.label ? `**${inline(answer.label)}**\n${quote(answer.value)}` : quote(answer.value)));
+
+      return [`## ${inline(response.project.name)}/${inline(response.survey.name)}`, '', answers.join('\n\n'), '', ...metadata].join('\n');
     })
     .join('\n\n');
 }
