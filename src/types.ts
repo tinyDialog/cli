@@ -37,7 +37,7 @@ export type SurveyResponse = {
   timestamp: string;
   response: {
     type: 'single' | 'multi';
-    /** One line per answer. */
+    /** The plain value of a single answer, otherwise `label: value` lines. */
     value: string | boolean | number;
     answers: SurveyResponseAnswer[];
   };
